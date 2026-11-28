@@ -18,7 +18,6 @@ const KEY_LABELS := {
 var key_buttons: Dictionary = {}
 var rebinding_action: StringName = &""
 
-@onready var background: TextureRect = $Frame/Background
 @onready var main_buttons: Control = $Frame/Background/Buttons
 @onready var play_button: Button = $Frame/Background/Buttons/PlayButton
 @onready var settings_button: Button = $Frame/Background/Buttons/SettingsButton
@@ -36,9 +35,6 @@ var rebinding_action: StringName = &""
 @onready var level_select: LevelSelect = $PlayOverlay/Center/LevelSelect
 
 var previous_scale_aspect := Window.CONTENT_SCALE_ASPECT_KEEP
-var background_source: Image
-var background_pixel_size := Vector2i.ZERO
-var background_refresh_queued := false
 
 
 func _enter_tree() -> void:
@@ -56,10 +52,6 @@ func _ready() -> void:
 	get_tree().paused = false
 	# Navegador nao deixa a pagina se fechar; o botao Sair so faz sentido no desktop.
 	$Frame/Background/Buttons/QuitButton.visible = not OS.has_feature("web")
-	background_source = background.texture.get_image()
-	background.resized.connect(queue_background_refresh)
-	get_tree().root.size_changed.connect(queue_background_refresh)
-	queue_background_refresh()
 	sync_settings_controls()
 	_build_key_buttons()
 	if GameMenu.open_level_select:
@@ -67,36 +59,6 @@ func _ready() -> void:
 		show_level_select()
 	else:
 		show_main()
-
-
-## A arte e desenhada 1:1 com os pixels da tela: a imagem original e reamostrada
-## (Lanczos) exatamente para o tamanho em que vai aparecer e exibida sem filtro.
-## Deixar a GPU reduzir a imagem com filtro linear/mipmaps deixa tudo embacado.
-func queue_background_refresh() -> void:
-	if background_refresh_queued:
-		return
-	background_refresh_queued = true
-	refresh_background.call_deferred()
-
-
-func refresh_background() -> void:
-	background_refresh_queued = false
-	# Restaurar a proporcao em _exit_tree() tambem dispara size_changed.
-	if not is_inside_tree():
-		return
-	var screen_scale := get_viewport().get_final_transform().get_scale()
-	var target := Vector2i((background.size * screen_scale).round())
-	if target.x <= 0 or target.y <= 0 or target == background_pixel_size:
-		return
-
-	background_pixel_size = target
-	var image := background_source.duplicate() as Image
-	# Metades exatas sao baratas e nitidas; o Lanczos so faz o ajuste final.
-	while image.get_width() >= target.x * 2 and image.get_height() >= target.y * 2:
-		image.shrink_x2()
-	if target != image.get_size():
-		image.resize(target.x, target.y, Image.INTERPOLATE_LANCZOS)
-	background.texture = ImageTexture.create_from_image(image)
 
 
 func _unhandled_input(event: InputEvent) -> void:
