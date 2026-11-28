@@ -141,9 +141,9 @@ mouse_filter = 2
 
 [node name="PlayButton" type="Button" parent="Frame/Background/Buttons"]
 layout_mode = 1
-anchor_left = 0.419
+anchor_left = 0.405
 anchor_top = 0.4062
-anchor_right = 0.6065
+anchor_right = 0.62
 anchor_bottom = 0.4827
 grow_horizontal = 2
 grow_vertical = 2
@@ -155,9 +155,9 @@ theme_override_styles/focus = SubResource("StyleHotspotHover")
 
 [node name="SettingsButton" type="Button" parent="Frame/Background/Buttons"]
 layout_mode = 1
-anchor_left = 0.419
+anchor_left = 0.405
 anchor_top = 0.5022
-anchor_right = 0.6065
+anchor_right = 0.62
 anchor_bottom = 0.5778
 grow_horizontal = 2
 grow_vertical = 2
@@ -169,9 +169,9 @@ theme_override_styles/focus = SubResource("StyleHotspotHover")
 
 [node name="QuitButton" type="Button" parent="Frame/Background/Buttons"]
 layout_mode = 1
-anchor_left = 0.419
+anchor_left = 0.405
 anchor_top = 0.6
-anchor_right = 0.6065
+anchor_right = 0.62
 anchor_bottom = 0.6773
 grow_horizontal = 2
 grow_vertical = 2

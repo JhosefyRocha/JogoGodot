@@ -105,7 +105,7 @@ Quando os três corações são perdidos, a tela de derrota é exibida e o jogad
 
 ### Progresso e seleção de fases
 
-No menu principal, o botão **Novo jogo** abre o painel **Jogar**, com duas opções:
+No menu principal, o botão **Jogar** abre o painel com duas opções:
 
 - **Novo jogo**: começa um jogo salvo do zero, apenas com a Fase 1 liberada. Se já houver progresso, o jogo pede confirmação antes de apagá-lo.
 - **Jogo salvo**: continua de onde o jogador parou, com as fases que ele já liberou.
