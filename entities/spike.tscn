@@ -48,6 +48,7 @@ polygons = [PackedInt32Array(0, 1, 2), PackedInt32Array(3, 4, 5), PackedInt32Arr
 ; Sprite2D aparece e o ProceduralArt some.
 [node name="ArtOverride" type="Sprite2D" parent="."]
 visible = false
+position = Vector2(0, 2)
 
 ; Um pouco mais estreita que a arte nos dois lados: o dano passa a registrar
 ; quando o jogador encosta na estaca, nao 5px antes dela.

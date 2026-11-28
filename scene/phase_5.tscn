@@ -67,19 +67,19 @@ z_index = -1
 
 [node name="PoolA" type="Polygon2D" parent="WaterVisuals"]
 color = Color(0.08, 0.42, 0.72, 1)
-polygon = PackedVector2Array(224, 182, 384, 182, 384, 208, 224, 208)
+polygon = PackedVector2Array(222, 182, 386, 182, 386, 208, 222, 208)
 
 [node name="PoolB" type="Polygon2D" parent="WaterVisuals"]
 color = Color(0.08, 0.42, 0.72, 1)
-polygon = PackedVector2Array(640, 182, 896, 182, 896, 208, 640, 208)
+polygon = PackedVector2Array(638, 182, 898, 182, 898, 208, 638, 208)
 
 [node name="PoolC" type="Polygon2D" parent="WaterVisuals"]
 color = Color(0.08, 0.42, 0.72, 1)
-polygon = PackedVector2Array(1152, 182, 1408, 182, 1408, 208, 1152, 208)
+polygon = PackedVector2Array(1150, 182, 1410, 182, 1410, 208, 1150, 208)
 
 [node name="PoolD" type="Polygon2D" parent="WaterVisuals"]
 color = Color(0.08, 0.42, 0.72, 1)
-polygon = PackedVector2Array(1664, 182, 1856, 182, 1856, 208, 1664, 208)
+polygon = PackedVector2Array(1662, 182, 1858, 182, 1858, 208, 1662, 208)
 
 [node name="Decorations" type="Node2D" parent="."]
 

@@ -13,7 +13,11 @@ monitorable = false
 script = ExtResource("1_vine")
 
 [node name="Art" type="Sprite2D" parent="."]
+texture_repeat = 2
 texture = ExtResource("art_tex")
+offset = Vector2(0, -104)
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 312)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("VineShape")

@@ -62,15 +62,15 @@ z_index = -1
 
 [node name="FirstPool" type="Polygon2D" parent="WaterVisuals" unique_id=974690273]
 color = Color(0.14, 0.24, 0.34, 1)
-polygon = PackedVector2Array(240, 182, 280, 182, 280, 208, 240, 208)
+polygon = PackedVector2Array(238, 182, 282, 182, 282, 208, 238, 208)
 
 [node name="SecondPool" type="Polygon2D" parent="WaterVisuals" unique_id=1269648619]
 color = Color(0.14, 0.24, 0.34, 1)
-polygon = PackedVector2Array(520, 182, 616, 182, 616, 208, 520, 208)
+polygon = PackedVector2Array(518, 182, 618, 182, 618, 208, 518, 208)
 
 [node name="VinePool" type="Polygon2D" parent="WaterVisuals" unique_id=691632112]
 color = Color(0.14, 0.24, 0.34, 1)
-polygon = PackedVector2Array(896, 182, 1040, 182, 1040, 208, 896, 208)
+polygon = PackedVector2Array(894, 182, 1042, 182, 1042, 208, 894, 208)
 
 [node name="Player" parent="." unique_id=909789665 instance=ExtResource("1_player")]
 position = Vector2(42, 150)
