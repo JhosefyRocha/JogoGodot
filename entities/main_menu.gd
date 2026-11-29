@@ -6,6 +6,31 @@ extends Control
 
 const LevelSelect := preload("res://entities/level_select.gd")
 const INTRO_SCENE := "res://entities/intro.tscn"
+const WEB_QUIT_JS := """
+(() => {
+	if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+	const canvas = document.getElementById('canvas');
+	if (canvas) canvas.style.display = 'none';
+	const screen = document.createElement('div');
+	screen.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#050d08;font-family:sans-serif';
+	const panel = document.createElement('div');
+	panel.style.cssText = 'padding:2rem 3rem;background:#4a290f;border:3px solid #e89424;border-radius:6px;text-align:center;color:#f3ead8';
+	const title = document.createElement('div');
+	title.textContent = 'Obrigado por jogar Punch!';
+	title.style.cssText = 'font-size:2rem;font-weight:bold;color:#ffc957;margin-bottom:0.8rem';
+	const hint = document.createElement('div');
+	hint.textContent = 'Você já pode fechar esta aba.';
+	hint.style.cssText = 'font-size:1.1rem;margin-bottom:1.5rem';
+	const again = document.createElement('button');
+	again.textContent = 'JOGAR DE NOVO';
+	again.style.cssText = 'font-size:1.1rem;font-weight:bold;padding:0.6rem 1.8rem;color:#f3ead8;background:#1f3821;border:2px solid #e89424;border-radius:4px;cursor:pointer';
+	again.onclick = () => location.reload();
+	panel.append(title, hint, again);
+	screen.append(panel);
+	document.body.append(screen);
+	window.close();
+})();
+"""
 const KEY_LABELS := {
 	&"left": "Mover esquerda",
 	&"right": "Mover direita",
@@ -50,8 +75,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	get_tree().paused = false
-	# Navegador nao deixa a pagina se fechar; o botao Sair so faz sentido no desktop.
-	$Frame/Background/Buttons/QuitButton.visible = not OS.has_feature("web")
+	SettingsManager.fullscreen_synced.connect(sync_settings_controls)
 	sync_settings_controls()
 	_build_key_buttons()
 	if GameMenu.open_level_select:
@@ -213,6 +237,9 @@ func _on_settings_button_pressed() -> void:
 
 
 func _on_quit_button_pressed() -> void:
+	if OS.has_feature("web"):
+		$MenuMusic.stop()
+		JavaScriptBridge.eval(WEB_QUIT_JS)
 	get_tree().quit()
 
 

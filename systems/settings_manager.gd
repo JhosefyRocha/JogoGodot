@@ -26,16 +26,51 @@ const ALT_KEYS := {
 	&"roll": [],
 }
 
+signal fullscreen_synced
+
 var master_volume := 0.8
 var fullscreen := false
 var key_bindings: Dictionary = {}
+var is_web := OS.has_feature("web")
+var waiting_for_gesture := is_web
+var was_fullscreen := false
 
 
 func _ready() -> void:
+	set_process(is_web)
+	set_process_input(is_web)
+	if is_web:
+		process_mode = Node.PROCESS_MODE_ALWAYS
+		JavaScriptBridge.eval("navigator.keyboard && navigator.keyboard.lock && navigator.keyboard.lock(['Escape']).catch(() => {});")
 	load_settings()
 	apply_settings()
 	for action in KEY_ACTIONS:
 		_apply_key(action)
+
+
+func _input(event: InputEvent) -> void:
+	if not (event is InputEventMouseButton or event is InputEventKey or event is InputEventScreenTouch):
+		return
+	if not event.is_pressed() or (event is InputEventKey and event.physical_keycode == KEY_ESCAPE):
+		return
+	waiting_for_gesture = false
+	set_process_input(false)
+	_apply_window_mode()
+
+
+func _process(_delta: float) -> void:
+	var is_fullscreen := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+	if is_fullscreen == was_fullscreen:
+		return
+	was_fullscreen = is_fullscreen
+	if is_fullscreen and not fullscreen:
+		_apply_window_mode()
+	elif not is_fullscreen and fullscreen:
+		fullscreen = false
+		save_settings()
+		fullscreen_synced.emit()
+		if not get_tree().paused:
+			get_tree().call_group(&"game_menu", &"show_menu")
 
 
 func get_key(action: StringName) -> int:
@@ -80,13 +115,18 @@ func apply_settings() -> void:
 	var bus := AudioServer.get_bus_index(MASTER_BUS)
 	AudioServer.set_bus_mute(bus, is_zero_approx(master_volume))
 	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(master_volume, 0.0001)))
+	_apply_window_mode()
 
+
+func _apply_window_mode() -> void:
+	if waiting_for_gesture:
+		return
 	var current_mode := DisplayServer.window_get_mode()
 	var is_fullscreen := current_mode == DisplayServer.WINDOW_MODE_FULLSCREEN
 	if fullscreen and not is_fullscreen:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	elif not fullscreen and is_fullscreen:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if is_web else DisplayServer.WINDOW_MODE_MAXIMIZED)
 
 
 func load_settings() -> void:
