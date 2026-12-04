@@ -2,7 +2,7 @@
 
 <img src="docs/images/punch-rosto.png" alt="Rosto do Punch" width="160">
 
-# Punch
+<img src="docs/banner/punch-logo.png" alt="Logo Punch" width="360">
 
 **Uma aventura 2D em pixel art sobre coragem, amizade e preservação da vida terrestre.**
 
