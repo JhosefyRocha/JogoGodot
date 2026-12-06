@@ -8,7 +8,7 @@
 
 [![Godot Engine](https://img.shields.io/badge/Godot_Engine-4.x-478CBF?style=for-the-badge&logo=godot-engine&logoColor=white)](https://godotengine.org/)
 [![Plataforma Web](https://img.shields.io/badge/Exportação-Web%20%2F%20HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#como-executar-o-projeto)
-[![Licença](https://img.shields.io/badge/Licença-A%20definir-lightgrey?style=for-the-badge)](#licença)
+[![Licença](https://img.shields.io/badge/Licença-GPL--3.0%20%2B%20CC%20BY--SA%204.0-2E7D32?style=for-the-badge)](#licença)
 [![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-F7B32B?style=for-the-badge)](#status-do-projeto)
 
 Plataforma • Conscientização ambiental • Pixel Art 2D • Aproximadamente 2 minutos por fase
@@ -278,15 +278,16 @@ Próximos passos recomendados:
 - Registrar novas capturas da versão final para ampliar a galeria.
 - Validar o desempenho e a compatibilidade da exportação Web.
 - Aprimorar efeitos sonoros, música e feedback audiovisual.
-- Definir e documentar a licença principal do projeto.
 
 ---
 
 ## Licença
 
-A licença principal do código e dos recursos originais do projeto ainda precisa ser definida pela equipe.
+O Punch é um jogo livre: qualquer pessoa pode estudar, modificar e redistribuir o projeto, desde que as versões modificadas continuem abertas sob as mesmas licenças.
 
-Recursos de terceiros podem possuir termos próprios. Consulte os arquivos de licença incluídos nas respectivas pastas antes de reutilizar ou redistribuir qualquer asset.
+- **Código-fonte:** [GNU General Public License v3.0](LICENSE).
+- **Arte e recursos originais da equipe:** [Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0)](LICENSE-ASSETS.md).
+- **Recursos de terceiros:** mantêm as licenças originais, listadas em [LICENSE-ASSETS.md](LICENSE-ASSETS.md) e nos arquivos de licença das respectivas pastas.
 
 ### Sons de macaco
 
