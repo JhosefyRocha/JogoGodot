@@ -6,6 +6,7 @@
 
 **Uma aventura 2D em pixel art sobre coragem, amizade e preservação da vida terrestre.**
 
+[![Jogar agora](https://img.shields.io/badge/%E2%96%B6_Jogar_agora-no_navegador-2E7D32?style=for-the-badge)](https://games.unifil.tech/games/punch-the-monkey/play)
 [![Godot Engine](https://img.shields.io/badge/Godot_Engine-4.x-478CBF?style=for-the-badge&logo=godot-engine&logoColor=white)](https://godotengine.org/)
 [![Plataforma Web](https://img.shields.io/badge/Exportação-Web%20%2F%20HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#como-executar-o-projeto)
 [![Licença](https://img.shields.io/badge/Licença-GPL--3.0%20%2B%20CC%20BY--SA%204.0-2E7D32?style=for-the-badge)](#licença)
@@ -197,6 +198,14 @@ Jogador, inimigos, sacos de resgate, frutas, espinhos, cipós, plataformas, chec
 ---
 
 ## Como executar o projeto
+
+### Jogar no navegador
+
+A versão Web do Punch está publicada na vitrine de jogos da UniFil e roda direto no navegador, sem instalar nada:
+
+**[https://games.unifil.tech/games/punch-the-monkey/play](https://games.unifil.tech/games/punch-the-monkey/play)**
+
+Para rodar ou modificar o código-fonte, siga os passos abaixo.
 
 ### Pré-requisitos
 
